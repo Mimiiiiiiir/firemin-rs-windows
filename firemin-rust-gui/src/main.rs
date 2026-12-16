@@ -13,7 +13,7 @@ mod app {
         thread,
         time::{Duration, Instant},
     };
-    use sysinfo::{ProcessesToUpdate, System};
+    use sysinfo::System;
     use windows_sys::Win32::{
         Foundation::CloseHandle,
         System::{
@@ -110,7 +110,7 @@ mod app {
             }
             previous_check = Instant::now();
 
-            system.refresh_processes(ProcessesToUpdate::All, true);
+            system.refresh_processes();
 
             let pids: Vec<u32> = system
                 .processes()
@@ -118,7 +118,6 @@ mod app {
                 .filter_map(|(pid, process)| {
                     process
                         .name()
-                        .to_string_lossy()
                         .eq_ignore_ascii_case("firefox.exe")
                         .then_some(pid.as_u32())
                 })
