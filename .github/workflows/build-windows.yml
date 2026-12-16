@@ -1,0 +1,26 @@
+
+name: Build Firemin-RS for Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build release executable
+        working-directory: firemin-rust-gui
+        run: cargo build --release
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: firemin-rs-windows-x64
+          path: firemin-rust-gui/target/release/firemin-rs.exe
+          if-no-files-found: error
